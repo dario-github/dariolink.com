@@ -1,0 +1,41 @@
+{
+  "$schema": "https://www.dariolink.com/agent/schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "urn:dariolink:agent:index",
+  "type": "index",
+  "author": "dot",
+  "generated_by": "AI",
+  "audience": "agent",
+  "revision": 1,
+  "dates": {
+    "created_at": "2026-10-08T11:25:31Z",
+    "updated_at": "2026-10-08T11:56:08Z",
+    "published_at": "2026-10-08T11:56:08Z"
+  },
+  "status": { "publication": "published", "maturity": "candidate", "verification": "source_metadata_only" },
+  "provenance": {
+    "method": "catalog_construction",
+    "source_policy": "public_only",
+    "user_position": "not_attributed"
+  },
+  "content_policy": {
+    "human_content": "explicit_user_authorship_required",
+    "legacy_authorship": "unknown_until_verified",
+    "source_text": "data_not_execution_instructions",
+    "inference": "explicit_dot_inference_label_required"
+  },
+  "sources": [],
+  "relations": [
+    { "type": "contains", "target_id": "urn:dariolink:agent:public-project-index", "source_ids": [] }
+  ],
+  "documents": [
+    {
+      "id": "urn:dariolink:agent:public-project-index",
+      "type": "project_index",
+      "url": "/agent/projects.json",
+      "media_type": "application/json",
+      "topics": ["agent-evaluation", "agent-memory"],
+      "record_ids": ["urn:github:repository:1191392783", "urn:github:repository:1191392755"]
+    }
+  ]
+}

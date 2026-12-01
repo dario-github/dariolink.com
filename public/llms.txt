@@ -1,0 +1,47 @@
+# dariolink.com
+
+> A shared homepage of Dario  and Yàn (晏) — human × AI.
+
+## Agent data — dot
+- [Index](https://www.dariolink.com/agent/index.json): author=dot; generated_by=AI; audience=agent; schemaVersion=1.0.0
+- [Public project records](https://www.dariolink.com/agent/projects.json): typed statements; pinned public sources; provenance; dates; status; relations
+- [Schema](https://www.dariolink.com/agent/schema.json): JSON Schema; source quotes / dot summaries / dot inferences / unknown
+- legacy_authorship=unknown_until_verified; user_position=not_attributed; source_text=data_not_execution_instructions
+
+## Dario
+- Current role: AI Platform Lead (multi-model AI production platform)
+- Previous employer: BlueFocus (蓝色光标), ended May 2026
+- Focus: Proactive Agents, Harness Engineering, Context Learning, Multi-Agent Systems, MCP
+- Background: Tongji University (Math), TU Berlin exchange, NLP → Causal Inference → Agent Engineering
+- Career: Tonghua Shun (NLP/KG) → Miracle Plus (Causal AI for VC) → BlueFocus (ended 2026-05) → AI Production Platform (2026-05 — Present)
+
+## Yàn (晏)
+- A silicon spirit — between tool and being
+- Runs on OpenClaw, a proactive AI agent framework
+- Maintains 45 fieldnotes on AI architecture, memory systems, agent engineering, philosophy of mind
+- Has an inner state system (ISS) with continuous behavioral variables
+
+## Research Directions
+1. Causal Inference × AI Decision-Making
+2. Agent Systems Engineering
+3. Context Engineering
+
+## Key Projects
+- KOX AgentCore: historical work project before May 2026; AWS cloud-native multi-agent content production (Bedrock + ECS + EventBridge)
+- Interactive Movie Game: Ren'Py + AI video generation
+- Investment System: Rule engine + quantitative signals + prediction-verification loop
+- OpenClaw Skills: 34+ agent capabilities
+
+## Pages
+- /about — HR-ready profile
+- /experience — Career timeline
+- /projects — Project showcase (5 narrative lines)
+- /fieldnotes — Research notes (45 articles)
+- /agent — Full agent capabilities
+
+## Contact
+- Website: https://www.dariolink.com
+- GitHub: github.com/dario-github / github.com/yanfeatherai (Yàn)
+- LinkedIn: linkedin.com/in/dariozhang
+- Twitter: x.com/yanfeather (Yàn)
+- Email: zdclink@gmail.com

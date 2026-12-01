@@ -1,0 +1,119 @@
+{
+  "$schema": "https://www.dariolink.com/agent/schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "urn:dariolink:agent:public-project-index",
+  "type": "project_index",
+  "author": "dot",
+  "generated_by": "AI",
+  "audience": "agent",
+  "revision": 1,
+  "dates": {
+    "created_at": "2026-10-08T11:25:31Z",
+    "updated_at": "2026-10-08T11:56:08Z",
+    "published_at": "2026-10-08T11:56:08Z"
+  },
+  "status": { "publication": "published", "maturity": "candidate", "verification": "source_metadata_only" },
+  "provenance": {
+    "method": "source_grounded_summary",
+    "source_policy": "public_only",
+    "user_position": "not_attributed"
+  },
+  "sources": [
+    {
+      "id": "urn:dariolink:source:agent-self-evolution:readme:6bef121c757caa9f52f65a16c4e679382df21cdb",
+      "type": "public_repository_readme",
+      "url": "https://github.com/dario-github/agent-self-evolution/blob/6bef121c757caa9f52f65a16c4e679382df21cdb/README.md",
+      "visibility": "public",
+      "revision": "6bef121c757caa9f52f65a16c4e679382df21cdb",
+      "retrieved_on": "2026-10-08",
+      "authorship": { "classification": "unknown", "identity": "unknown", "evidence_url": null }
+    },
+    {
+      "id": "urn:dariolink:source:biomorphic-memory:readme:07bad1fff0280d2cb5ecc36a1ce3a8265dd27a84",
+      "type": "public_repository_readme",
+      "url": "https://github.com/dario-github/biomorphic-memory/blob/07bad1fff0280d2cb5ecc36a1ce3a8265dd27a84/README.md",
+      "visibility": "public",
+      "revision": "07bad1fff0280d2cb5ecc36a1ce3a8265dd27a84",
+      "retrieved_on": "2026-10-08",
+      "authorship": { "classification": "unknown", "identity": "unknown", "evidence_url": null }
+    }
+  ],
+  "relations": [
+    { "type": "contains", "target_id": "urn:github:repository:1191392783", "source_ids": [] },
+    { "type": "contains", "target_id": "urn:github:repository:1191392755", "source_ids": [] }
+  ],
+  "projects": [
+    {
+      "id": "urn:github:repository:1191392783",
+      "type": "software_project",
+      "name": "agent-self-evolution",
+      "canonical_url": "https://github.com/dario-github/agent-self-evolution",
+      "topics": ["agent-evaluation", "ablation-testing"],
+      "runtime_status": "not_tested",
+      "source_ids": ["urn:dariolink:source:agent-self-evolution:readme:6bef121c757caa9f52f65a16c4e679382df21cdb"],
+      "statements": [
+        {
+          "id": "urn:dariolink:statement:agent-self-evolution:purpose",
+          "kind": "dot_summary",
+          "attributed_to": "dot",
+          "predicate": "readme_describes_purpose",
+          "value": ["agent-evaluation", "controlled-ablation-testing", "feedback-driven-improvement"],
+          "source_ids": ["urn:dariolink:source:agent-self-evolution:readme:6bef121c757caa9f52f65a16c4e679382df21cdb"],
+          "source_locator": "README.md#motivation"
+        },
+        {
+          "id": "urn:dariolink:statement:agent-self-evolution:components",
+          "kind": "dot_summary",
+          "attributed_to": "dot",
+          "predicate": "readme_lists_components",
+          "value": ["golden-test-set", "five-dimensional-evaluators", "ablation-framework"],
+          "source_ids": ["urn:dariolink:source:agent-self-evolution:readme:6bef121c757caa9f52f65a16c4e679382df21cdb"],
+          "source_locator": "README.md#components"
+        }
+      ],
+      "relations": [
+        {
+          "type": "companion_project",
+          "target_id": "urn:github:repository:1191392755",
+          "source_ids": ["urn:dariolink:source:agent-self-evolution:readme:6bef121c757caa9f52f65a16c4e679382df21cdb"]
+        }
+      ]
+    },
+    {
+      "id": "urn:github:repository:1191392755",
+      "type": "software_project",
+      "name": "biomorphic-memory",
+      "canonical_url": "https://github.com/dario-github/biomorphic-memory",
+      "topics": ["agent-memory", "semantic-retrieval"],
+      "runtime_status": "not_tested",
+      "source_ids": ["urn:dariolink:source:biomorphic-memory:readme:07bad1fff0280d2cb5ecc36a1ce3a8265dd27a84"],
+      "statements": [
+        {
+          "id": "urn:dariolink:statement:biomorphic-memory:purpose",
+          "kind": "dot_summary",
+          "attributed_to": "dot",
+          "predicate": "readme_describes_purpose",
+          "value": ["agent-memory", "spreading-activation", "utility-decay", "semantic-graph-retrieval"],
+          "source_ids": ["urn:dariolink:source:biomorphic-memory:readme:07bad1fff0280d2cb5ecc36a1ce3a8265dd27a84"],
+          "source_locator": "README.md#why-this-exists"
+        },
+        {
+          "id": "urn:dariolink:statement:biomorphic-memory:components",
+          "kind": "dot_summary",
+          "attributed_to": "dot",
+          "predicate": "readme_lists_components",
+          "value": ["entity-relation-graph", "spreading-activation", "q-value-feedback", "utility-reranking", "recall-pipeline"],
+          "source_ids": ["urn:dariolink:source:biomorphic-memory:readme:07bad1fff0280d2cb5ecc36a1ce3a8265dd27a84"],
+          "source_locator": "README.md#components"
+        }
+      ],
+      "relations": [
+        {
+          "type": "companion_project",
+          "target_id": "urn:github:repository:1191392783",
+          "source_ids": ["urn:dariolink:source:biomorphic-memory:readme:07bad1fff0280d2cb5ecc36a1ce3a8265dd27a84"]
+        }
+      ]
+    }
+  ]
+}

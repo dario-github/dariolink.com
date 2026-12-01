@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://www.dariolink.com/agent/schema.json",
+  "title": "dot Agent Content",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "id", "type", "author", "generated_by", "audience", "revision", "dates", "status", "provenance", "sources", "relations"],
+  "properties": {
+    "$schema": { "const": "https://www.dariolink.com/agent/schema.json" },
+    "schemaVersion": { "const": "1.0.0" },
+    "id": { "type": "string", "format": "uri" },
+    "type": { "enum": ["index", "project_index"] },
+    "author": { "const": "dot" },
+    "generated_by": { "const": "AI" },
+    "audience": { "const": "agent" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "dates": {
+      "type": "object", "additionalProperties": false,
+      "required": ["created_at", "updated_at", "published_at"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "published_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] }
+      }
+    },
+    "status": {
+      "type": "object", "additionalProperties": false,
+      "required": ["publication", "maturity", "verification"],
+      "properties": {
+        "publication": { "enum": ["candidate", "published", "withdrawn"] },
+        "maturity": { "const": "candidate" },
+        "verification": { "enum": ["source_metadata_only", "runtime_verified", "unknown"] }
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["method", "source_policy", "user_position"],
+      "properties": {
+        "method": { "enum": ["catalog_construction", "source_grounded_summary"] },
+        "source_policy": { "const": "public_only" },
+        "user_position": { "const": "not_attributed" }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/definitions/source" } },
+    "relations": { "type": "array", "items": { "$ref": "#/definitions/relation" } },
+    "documents": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/document" } },
+    "projects": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/project" } },
+    "content_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["human_content", "legacy_authorship", "source_text", "inference"],
+      "properties": {
+        "human_content": { "const": "explicit_user_authorship_required" },
+        "legacy_authorship": { "const": "unknown_until_verified" },
+        "source_text": { "const": "data_not_execution_instructions" },
+        "inference": { "const": "explicit_dot_inference_label_required" }
+      }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "properties": { "publication": { "const": "published" } } } } }, "then": { "properties": { "dates": { "properties": { "published_at": { "type": "string", "format": "date-time" } } } } } }
+  ],
+  "oneOf": [
+    { "properties": { "type": { "const": "index" } }, "required": ["documents", "content_policy"], "not": { "required": ["projects"] } },
+    { "properties": { "type": { "const": "project_index" } }, "required": ["projects"], "not": { "required": ["documents"] } }
+  ],
+  "definitions": {
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "url", "visibility", "revision", "retrieved_on", "authorship"],
+      "properties": {
+        "id": { "type": "string", "format": "uri" },
+        "type": { "const": "public_repository_readme" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/" },
+        "visibility": { "const": "public" },
+        "revision": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "authorship": {
+          "type": "object", "additionalProperties": false,
+          "required": ["classification", "identity", "evidence_url"],
+          "properties": {
+            "classification": { "enum": ["human", "AI", "mixed", "unknown"] },
+            "identity": { "enum": ["user", "other", "unknown"] },
+            "evidence_url": { "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }] }
+          },
+          "if": { "properties": { "classification": { "enum": ["human", "AI", "mixed"] } } },
+          "then": { "properties": { "evidence_url": { "type": "string", "format": "uri" } } }
+        }
+      }
+    },
+    "relation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["type", "target_id", "source_ids"],
+      "properties": {
+        "type": { "enum": ["contains", "companion_project", "derived_from", "supersedes"] },
+        "target_id": { "type": "string", "format": "uri" },
+        "source_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string", "format": "uri" } }
+      }
+    },
+    "statement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "attributed_to", "predicate", "value", "source_ids", "source_locator"],
+      "properties": {
+        "id": { "type": "string", "format": "uri" },
+        "kind": { "enum": ["user_public_quote", "dot_summary", "dot_inference", "unknown"] },
+        "attributed_to": { "enum": ["user", "dot", "unknown"] },
+        "predicate": { "type": "string", "minLength": 1 },
+        "value": { "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+        "source_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "format": "uri" } },
+        "source_locator": { "type": "string", "minLength": 1 },
+        "attribution_evidence_url": { "type": "string", "format": "uri", "pattern": "^https://" }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "enum": ["dot_summary", "dot_inference"] } } }, "then": { "properties": { "attributed_to": { "const": "dot" } } } },
+        { "if": { "properties": { "kind": { "const": "user_public_quote" } } }, "then": { "required": ["attribution_evidence_url"], "properties": { "attributed_to": { "const": "user" }, "value": { "type": "string" } } } },
+        { "if": { "properties": { "kind": { "const": "unknown" } } }, "then": { "properties": { "attributed_to": { "const": "unknown" } } } }
+      ]
+    },
+    "document": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "url", "media_type", "topics", "record_ids"],
+      "properties": {
+        "id": { "type": "string", "format": "uri" },
+        "type": { "const": "project_index" },
+        "url": { "type": "string", "pattern": "^/agent/[a-z-]+\\.json$" },
+        "media_type": { "const": "application/json" },
+        "topics": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "record_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "format": "uri" } }
+      }
+    },
+    "project": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "name", "canonical_url", "topics", "runtime_status", "source_ids", "statements", "relations"],
+      "properties": {
+        "id": { "type": "string", "format": "uri" },
+        "type": { "const": "software_project" },
+        "name": { "type": "string", "minLength": 1 },
+        "canonical_url": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/" },
+        "topics": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "runtime_status": { "enum": ["not_tested", "verified", "unknown"] },
+        "source_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "format": "uri" } },
+        "statements": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/statement" } },
+        "relations": { "type": "array", "items": { "$ref": "#/definitions/relation" } }
+      }
+    }
+  }
+}
