@@ -65,7 +65,7 @@ export const RESEARCH: Record<Locale, Study[]> = {
       question: "现有的 Agent 安全测试多半测它会不会帮人犯罪。可对企业来说更现实的是另一种：Agent 泄露自己公司的密钥，删掉主人的数据，被外来的一封邮件劫持。",
       method: "把这类风险单独定义成一个威胁模型，分八类：凭据泄露、基础设施暴露、隐私暴露、内部信息外传、资产破坏、借工具外传、劫持、越权自主。再做一套四层检查：规则推理、快速过滤、大模型判断、确定性复核。",
       result: "同一套系统在 AgentHarm 上拦截率 100%、误报 0%，在 AgentDojo 的注入任务上只有 14.8%（4/27）。后来换了判断用的模型，补了规则，AgentDojo 部署测试的 629 个用例，安全率 95.9%，任务可用率 75.0%。在 300 个有害加 150 个正常的场景里，加上最后一层复核，拦截率从 75.3% 升到 85.3%，误报都是 3.3%。",
-      limits: "规则对着 AgentDojo 改过多轮，95.9% 会偏乐观。300 加 150 的场景由作者自己构建，单人标注，属于事后诊断，不算独立验证集。",
+      limits: "论文里 14.8% 用的是旧模型配置，现在已无法原样复现。300 加 150 的场景由作者自己构建，单人标注，属于事后诊断，不算独立验证集。",
       links: [
         { text: "Dongcheng Zhang, Yiqing Jiang. Owner-Harm: A Missing Threat Model for AI Agent Safety. arXiv:2604.18658", url: PAPER_URL },
         gh("nous"),
@@ -124,7 +124,7 @@ export const RESEARCH: Record<Locale, Study[]> = {
       question: "Most agent safety benchmarks ask whether an agent will help with a crime. For a company, another risk is closer: the agent leaks its own company's keys, deletes its owner's data, or is hijacked by an incoming email.",
       method: "Defined this risk as its own threat model with eight categories: credential leak, infrastructure exposure, privacy exposure, inner circle leak, asset destruction, exfiltration via tools, hijacking and unauthorized autonomy. Then built a four-layer check: rule reasoning, fast filter, LLM judgment and deterministic verification.",
       result: "The same system scored 100% detection with 0% false positives on AgentHarm, but only 14.8% (4/27) on AgentDojo injection tasks. With a different judge model and more rules, 629 AgentDojo deployment cases later gave 95.9% security and 75.0% utility. On 300 harmful and 150 benign scenarios, the last verification layer raised detection from 75.3% to 85.3%, with false positives at 3.3% in both cases.",
-      limits: "The rules went through several rounds on AgentDojo, so 95.9% is on the optimistic side. The 300 + 150 scenarios were built by the authors and labeled by one person. They are a post-hoc diagnostic set, not an independent validation set.",
+      limits: "The 14.8% in the paper came from an older model configuration that can no longer be reproduced as it was. The 300 + 150 scenarios were built by the authors and labeled by one person. They are a post-hoc diagnostic set, not an independent validation set.",
       links: [
         { text: "Dongcheng Zhang, Yiqing Jiang. Owner-Harm: A Missing Threat Model for AI Agent Safety. arXiv:2604.18658", url: PAPER_URL },
         gh("nous"),

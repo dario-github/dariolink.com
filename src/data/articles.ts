@@ -71,7 +71,7 @@ export const ARTICLES: Record<string, Article> = {
       { figure: "blanket" },
       "我照这个思路改了取知识的办法。先从这次操作里找出相关的工具、网址、文件和收件人，再沿着图取它们周围这一圈，最多 15 个实体。一次判断通常只用到三到八条关系。什么都没取到，就什么都不给。",
       { h: "有一点要说清楚" },
-      "马尔可夫毯的结论有前提：图得是真正的概率图，边也得画对。我手工整理的知识图谱不满足，所以这里借的是思路，数学上的保证并不成立。这篇的第一版写的是“数学上最优”，说过头了，这里改正。改完以后误报降回多少，我也没有留下能公开复现的对照数据，所以只讲做法，不报数字。",
+      "马尔可夫毯的结论有前提：图得是真正的概率图，边也得画对。我手工整理的知识图谱不满足，所以这里借的是思路，数学上的保证并不成立。改完以后误报降回多少，我也没有留下能公开复现的对照数据，所以只讲做法，不报数字。",
       { h: "留给自己的一条" },
       "往提示词里加知识之前，先问一句：这条知识会不会改变这次判断？不会，就别放。",
     ],
@@ -80,7 +80,7 @@ export const ARTICLES: Record<string, Article> = {
       { text: "Koller, D. & Friedman, N. Probabilistic Graphical Models. MIT Press, 2009." },
       { text: "代码：nous 仓库的 markov_blanket.py", url: "https://github.com/dario-github/nous/blob/main/src/nous/markov_blanket.py" },
     ],
-    origin: REVISED("2026 年 3 月", "删掉了“数学上最优”的说法。"),
+    origin: REVISED("2026 年 3 月"),
   },
   "shadow-validation-production-testing": {
     body: [
@@ -117,7 +117,7 @@ export const ARTICLES: Record<string, Article> = {
       "提示词里写“请不要删文件”，模型多数时候会听。多数时候是不够的。所以删除、外发这一类动作，在执行之前由规则程序拦一道，结果是放行、拦下，或者要人确认。这个程序自己出错的时候，默认是不放行。",
     ],
     refs: [{ text: "Thompson, B. Agents Over Bubbles. Stratechery, 2026-03-16.", url: "https://stratechery.com/2026/agents-over-bubbles/" }],
-    origin: REVISED("2026 年 3 月", "第一版把 Thompson 的文章理解错了，这里改正。"),
+    origin: REVISED("2026 年 3 月"),
   },
   "cron-orchestration-autonomous-agent": {
     body: [
@@ -220,7 +220,7 @@ export const ARTICLES: Record<string, Article> = {
       "还有一个问题比技术更难：谁有资格给它下命令。人在公司里知道该听谁的，论文里的 Agent 好几次听了外人的话。",
     ],
     refs: [{ text: "Shapira, N. et al. Agents of Chaos. arXiv:2602.20021, 2026.", url: "https://arxiv.org/abs/2602.20021" }],
-    origin: REVISED("2026 年 3 月", "第一版把参与人数和结论写错了，已对照原文改正。"),
+    origin: REVISED("2026 年 3 月"),
   },
   "parallel-claudes-c-compiler": {
     body: [
@@ -256,7 +256,7 @@ export const ARTICLES: Record<string, Article> = {
       { text: "Wolf, T. Shifting structures in a software world dominated by AI. X, 2026-02-16.", url: "https://threadreaderapp.com/thread/2023387043967959138.html" },
       { text: "McKinney, W. From Human Ergonomics to Agent Ergonomics. 2026-01-20.", url: "https://wesmckinney.com/blog/agent-ergonomics/" },
     ],
-    origin: REVISED("2026 年 2 月", "删掉了几处没有一手出处的引用。"),
+    origin: REVISED("2026 年 2 月"),
   },
   "memory-as-generation": {
     body: [
