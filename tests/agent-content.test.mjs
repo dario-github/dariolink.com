@@ -104,7 +104,7 @@ test("Agent JSON routes bypass locale redirects while human Agent pages still ma
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
   });
   const { config } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
-  for (const url of ["/agent/index.json", "/agent/projects.json", "/agent/schema.json", "/llms.txt", "/feed.xml"]) {
+  for (const url of ["/agent/index.json", "/agent/projects.json", "/agent/schema.json", "/llms.txt", "/resume.md", "/cv.pdf"]) {
     assert.equal(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url }), false, url);
   }
   for (const url of ["/agent", "/zh/agent", "/en/agent", "/agent/index.json/extra", "/agent/private.json"]) {
