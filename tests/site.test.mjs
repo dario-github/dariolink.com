@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { ARTICLES } from "../src/data/articles.ts";
 import { CV, LINKEDIN } from "../src/data/cv.ts";
@@ -44,7 +44,8 @@ test("every Chinese character is in a font subset", () => {
   const missing = (text, charset) => [...new Set(text)].filter((c) => c.codePointAt(0) >= 0x3000 && c !== "鿿" && !charset.has(c));
   const pages = strings([CV, UI, WRITING, GROUPS, RESEARCH, RESEARCH_TEXT]).join("") + read("src/components/Figures.tsx") + read("src/components/Charts.tsx");
   assert.deepEqual(missing(pages, site), []);
-  assert.deepEqual(missing(strings(ARTICLES).join(""), withArticles), []);
+  const cards = readdirSync(new URL("src/cards/", root)).map((f) => read(`src/cards/${f}`)).join("");
+  assert.deepEqual(missing(strings(ARTICLES).join("") + cards, withArticles), []);
 });
 
 test("every listed article has a text, a date and an origin note", () => {
@@ -54,6 +55,8 @@ test("every listed article has a text, a date and an origin note", () => {
     assert.match(ARTICLES[a.slug].origin, /写于/, a.slug);
   }
   for (const slug of FEATURED) assert.ok(ARTICLES[slug], slug);
+  const [cards, covers] = [read("src/cards/index.ts"), read("src/components/Covers.tsx")];
+  for (const a of WRITING) for (const file of [cards, covers]) assert.ok(file.includes(`"${a.slug}"`), a.slug);
 });
 
 test("research entries match across languages and link to real articles", () => {
@@ -74,4 +77,10 @@ test("references, linked files and the archive boundary hold", () => {
   assert.ok(read("public/llms.txt").includes(LINKEDIN));
   assert.ok(JSON.parse(read("tsconfig.json")).exclude.includes("_archive"));
   for (const path of ["fieldnotes", "agent"]) assert.equal(existsSync(new URL(`src/app/[locale]/${path}/`, root)), false);
+});
+
+test("files in public are served as they are, without a language redirect", () => {
+  const matcher = new RegExp("^" + read("src/middleware.ts").match(/"(\/\(\(\?!.*)",/)[1].replaceAll("\\\\", "\\") + "$");
+  for (const f of readdirSync(new URL("public/", root))) if (/\.\w+$/.test(f)) assert.doesNotMatch(`/${f}`, matcher, f);
+  assert.match("/writing", matcher);
 });

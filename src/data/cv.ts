@@ -39,6 +39,8 @@ export interface Cv {
   description: string;
   abstract: string;
   keywords: string;
+  /** Three projects, each followed from the business problem to the result. A cell can cover several stages. */
+  breadth: { caption: string; heads: string[]; rows: { name: string; org: string; cells: { t: string; span?: number }[] }[] };
   timeline: { period: string; org: string; note: string; role: string; focus: string; result: string }[];
   employers: Employer[];
   projects: Project[];
@@ -72,6 +74,24 @@ export const CV: Record<Locale, Cv> = {
       "数学本科，算法出身，2018 年起一直做 AI：先做预训练语言模型、金融知识图谱和因果发现，再做 AI 平台和大模型 Agent。在两家上市公司，两次把 AI 平台从零做到投产，产品和研发一起负责。带过 10 人技术团队，向 CTO 汇报，另有产品总监向我汇报。近一年的重点是多模态生成的工程架构和多 Agent 研发体系。",
     keywords:
       "AI 平台；大模型 Agent；多 Agent 协同；上下文工程；Harness；MCP；RAG；长期记忆；多模态生成；AI 编程；对照与消融实验；知识本体；知识图谱；因果推断",
+    breadth: {
+      caption: "三个项目，从业务问题一路做到投入使用",
+      heads: ["业务", "产品", "需求", "开发", "管理", "结果"],
+      rows: [
+        { name: "多模态 AI 平台", org: "中文在线", cells: [
+          { t: "有人要精细控制，有人要批量出结果" }, { t: "对标 7 家同类产品，定为一套引擎、一套资产库" }, { t: "写清平台的对象、关系、动作和约束" },
+          { t: "提出五层生成架构，用多 Agent 体系开发" }, { t: "产品和研发一起负责，向 CTO 汇报" }, { t: "从零到投产，单段视频生成次数降约三成" },
+        ] },
+        { name: "内部 AI 平台", org: "蓝色光标", cells: [
+          { t: "各团队的 AI 工具零散，没有统一平台" }, { t: "从零做成低代码 SaaS，把工具收进来" }, { t: "业务人员要能自己编排、调试、调参数" },
+          { t: "工具经 MCP 网关接入，路线转向 Agent + MCP" }, { t: "带 10 人技术团队，给集团试点组做 3 轮培训" }, { t: "业务人员自己就能搭 Agent" },
+        ] },
+        { name: "图文生产和审稿", org: "蓝色光标", cells: [
+          { t: "去业务团队驻场，看人怎么做" }, { t: "按看到的流程，定哪些环节交给 Agent", span: 2 },
+          { t: "带技术团队开发，用在重点客户项目", span: 2 }, { t: "图文效率提升约 90%，成本降约 50%" },
+        ] },
+      ],
+    },
     timeline: [
       { period: "2026.05 至今", org: "中文在线", note: "上市公司", role: "AI 平台产研负责人", focus: "多模态 AI 平台，多 Agent 研发体系", result: "平台从零到投产，单段生成次数降约三成" },
       { period: "2023.05 至 2026.05", org: "蓝色光标", note: "上市公司", role: "技术副总监", focus: "内部 AI 平台，Agent，数据平台", result: "带 10 人技术团队，获集团 AI Native 团队奖" },
@@ -174,7 +194,7 @@ export const CV: Record<Locale, Cv> = {
     ],
     projects: [
       { name: "causal-discovery", url: repo("causal-discovery"), what: "局部非高斯因果发现算法（Local-NG-CD）的 Python 工具包，由 MATLAB 版改写", result: "命令行和 Python 两种调用方式" },
-      { name: "nous", url: repo("nous"), what: "Agent 执行动作前的四层安全检查：规则推理、快速过滤、大模型语义判断、确定性复核", result: "AgentDojo 629 个用例：安全率 95.9%，任务可用率 75.0%" },
+      { name: "nous", url: repo("nous"), what: "Agent 执行动作前的四层安全检查：规则推理、快速过滤、大模型语义判断、确定性复核", result: "60 个劫持场景：加上复核，拦截率 43.3% → 93.3%" },
       { name: "biomorphic-memory", url: repo("biomorphic-memory"), what: "Agent 长期记忆，图关联检索加动态衰减", result: "LongMemEval 逐项加组件：78.6% → 84.2% → 87.1%" },
       { name: "agent-self-evolution", url: repo("agent-self-evolution"), what: "AI 系统的回归测试，支持消融对照，得分变差自动回滚", result: "30 题固定测试集，5 个维度" },
       { name: "agent-harness-kit", url: repo("agent-harness-kit"), what: "编程 Agent 的规则模板和防错钩子，用于 Claude Code 和 Codex", result: "拦下被吞掉的报错、直推主分支、未经检查就覆盖在用脚本" },
@@ -198,6 +218,24 @@ export const CV: Record<Locale, Cv> = {
       "I trained in mathematics and started out in algorithms. Since 2018 I have worked on pretrained language models, financial knowledge graphs and causal discovery, then on AI platforms and LLM agents. At two listed companies I took an AI platform from zero to production, owning both product and engineering. I have led a technical team of 10, I report to the CTO, and a product director reports to me. For the past year I have focused on engineering architecture for multimodal generation and on a multi-agent R&D system.",
     keywords:
       "AI platforms; LLM agents; multi-agent systems; context engineering; harness; MCP; RAG; long-term memory; multimodal generation; AI coding; controlled and ablation experiments; ontology; knowledge graphs; causal inference",
+    breadth: {
+      caption: "Three projects, followed from the business problem to real use",
+      heads: ["Business", "Product", "Requirements", "Engineering", "Management", "Result"],
+      rows: [
+        { name: "Multimodal AI platform", org: "COL", cells: [
+          { t: "Some users want fine control, others want results in bulk" }, { t: "Compared 7 products, then chose one engine and one asset library" }, { t: "Defined objects, relations, actions and constraints" },
+          { t: "Proposed the five-layer architecture; built with a multi-agent system" }, { t: "Own product and engineering; report to the CTO" }, { t: "From zero to production; about 30% fewer generations per clip" },
+        ] },
+        { name: "Internal AI platform", org: "BlueFocus", cells: [
+          { t: "Each team had its own AI tools and no shared platform" }, { t: "A low-code SaaS platform that brings the tools together" }, { t: "Business staff orchestrate, debug and tune by themselves" },
+          { t: "One MCP gateway; moved the team to Agent + MCP" }, { t: "Led a technical team of 10; trained the group's pilot teams" }, { t: "Business teams build their own agents" },
+        ] },
+        { name: "Content production and review", org: "BlueFocus", cells: [
+          { t: "Sat with the business team to see how people work" }, { t: "Decided which steps to hand to agents, based on what we saw", span: 2 },
+          { t: "Led the technical team that built it; used on a key client project", span: 2 }, { t: "Production about 90% more efficient, at about 50% lower cost" },
+        ] },
+      ],
+    },
     timeline: [
       { period: "May 2026 – now", org: "COL (中文在线)", note: "listed", role: "Head of Product & Engineering, AI Platform", focus: "Multimodal AI platform, multi-agent R&D", result: "Platform in production; about 30% fewer generations per clip" },
       { period: "May 2023 – May 2026", org: "BlueFocus", note: "listed", role: "Deputy Technical Director", focus: "Internal AI platform, agents, data platform", result: "Led a team of 10; group AI Native Team Award" },
@@ -300,7 +338,7 @@ export const CV: Record<Locale, Cv> = {
     ],
     projects: [
       { name: "causal-discovery", url: repo("causal-discovery"), what: "Python toolkit for local non-Gaussian causal discovery (Local-NG-CD), rewritten from MATLAB", result: "Command line and Python API" },
-      { name: "nous", url: repo("nous"), what: "Four-layer safety check before an agent acts: rule reasoning, fast filter, LLM semantic judgment, deterministic verification", result: "AgentDojo, 629 cases: 95.9% security, 75.0% utility" },
+      { name: "nous", url: repo("nous"), what: "Four-layer safety check before an agent acts: rule reasoning, fast filter, LLM semantic judgment, deterministic verification", result: "60 hijacking scenarios: verification raised detection from 43.3% to 93.3%" },
       { name: "biomorphic-memory", url: repo("biomorphic-memory"), what: "Long-term memory for agents, with graph retrieval and dynamic decay", result: "LongMemEval, one component at a time: 78.6% → 84.2% → 87.1%" },
       { name: "agent-self-evolution", url: repo("agent-self-evolution"), what: "Regression tests for AI systems, with ablations and automatic rollback when scores drop", result: "Fixed set of 30 tasks, 5 dimensions" },
       { name: "agent-harness-kit", url: repo("agent-harness-kit"), what: "Rule templates and guard hooks for coding agents, for Claude Code and Codex", result: "Blocks swallowed errors, direct pushes to main, and unchecked overwrites of live scripts" },

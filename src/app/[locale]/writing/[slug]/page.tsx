@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { AgreementFigure, BlanketFigure, ThirtyFigure } from "@/components/Charts";
 import SiteNav from "@/components/SiteNav";
+import { CARDS } from "@/cards";
 import { ARTICLES, type Part } from "@/data/articles";
 import { CV } from "@/data/cv";
 import { pageMeta } from "@/data/meta";
@@ -64,24 +65,35 @@ export default async function Page({ params }: Props) {
   const article = ARTICLES[slug];
   if (!meta || !article) notFound();
   const ui = UI.zh;
+  const Card = CARDS[slug];
   const [newer, older] = [WRITING[index - 1], WRITING[index + 1]];
   const [y, m, d] = meta.date.split("-").map(Number);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: meta.title, description: meta.summary, inLanguage: "zh-CN",
     datePublished: meta.date, url: `${SITE}/zh/writing/${slug}`, author: { "@type": "Person", name: CV.zh.name, url: `${SITE}/zh` },
+    copyrightYear: y, copyrightHolder: { "@type": "Person", name: CV.zh.name }, copyrightNotice: `© ${CV.zh.name}`,
   };
 
   return (
     <div className={text.variable}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteNav locale="zh" current="writing" other="/en/writing" />
-      <main className="article" id="content">
-        <article>
+      <main className={Card ? "article poster" : "article"} id="content">
+        <article className="wm">
           <header>
             <h1>{meta.title}</h1>
+            {Card && <p className="take">{meta.summary}</p>}
             <p className="meta"><time dateTime={meta.date}>{y} 年 {m} 月 {d} 日</time><span>{GROUPS[meta.group].zh}</span></p>
           </header>
-          {article.body.map(render)}
+          {Card ? (
+            <>
+              <div className="panels"><Card /></div>
+              <details className="fulltext" open={article.body.length === 1}>
+                <summary>{meta.group === "notes" ? "原文" : "文字版"}</summary>
+                <div>{article.body.map(render)}</div>
+              </details>
+            </>
+          ) : article.body.map(render)}
           {article.refs && (
             <section className="references">
               <h2>{ui.refs}</h2>
@@ -89,6 +101,7 @@ export default async function Page({ params }: Props) {
             </section>
           )}
           <p className="origin">{article.origin}</p>
+          <p className="rights">{ui.rights}<a href={`/zh/writing/${slug}`}>www.dariolink.com/zh/writing/{slug}</a></p>
         </article>
         <nav className="pager" aria-label={ui.back}>
           {newer ? <Link href={`/zh/writing/${newer.slug}`}><small>{ui.newer}</small>{newer.title}</Link> : <span />}

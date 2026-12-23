@@ -174,7 +174,7 @@ AI 平台产研负责人，产品和研发一起负责。数学本科，算法�
 ## 开源项目
 
 - **causal-discovery**：局部非高斯因果发现算法（Local-NG-CD）的 Python 工具包，由 MATLAB 版改写。https://github.com/dario-github/causal-discovery
-- **nous**：Agent 执行动作前的安全检查，四层：规则推理、快速过滤、大模型语义判断（5 次投票）、确定性复核。在公开基准 AgentDojo 上自测 629 个用例，安全率 95.9%，任务可用率 75.0%；有逐层消融和置信区间。https://github.com/dario-github/nous
+- **nous**：Agent 执行动作前的安全检查，四层：规则推理、快速过滤、大模型语义判断（5 次投票）、确定性复核。自建 300 个有害、150 个正常的场景做逐层消融：60 个劫持场景的拦截率从 43.3% 升到 93.3%，没有多出误报；全部场景的拦截率从 75.3% 升到 85.3%，误报从 3.3% 升到 13.3%。在公开基准 AgentDojo 上另跑了 629 个用例的部署测试，结果和置信区间都在仓库里。https://github.com/dario-github/nous
 - **biomorphic-memory**：Agent 长期记忆，图关联检索加动态衰减。在公开基准 LongMemEval 上自测，逐项加组件：基线 78.6%，加扩散激活检索 84.2%，完整流程 87.1%。https://github.com/dario-github/biomorphic-memory
 - **agent-self-evolution**：AI 系统的回归测试。30 题固定测试集，5 个维度每日评测，支持消融对照，得分变差自动回滚。https://github.com/dario-github/agent-self-evolution
 

@@ -37,7 +37,7 @@ export default async function Page({ params }: Props) {
             {studies.map((s, i) => <li key={s.id}><a className="hang" href={`#${s.id}`}><i>{i + 1}</i>{s.title}</a></li>)}
           </ol>
         </nav>
-        <main className="paper" id="content">
+        <main className="paper wm" id="content">
           <header className="title">
             <h1>{text.title}</h1>
             <p className="lead">{text.lead}</p>

@@ -8,19 +8,18 @@ Run it again after adding new Chinese characters; `npm test` fails if one is mis
 """
 import glob
 import io
-import re
 import sys
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 song, stix = sys.argv[1:3]
-ARTICLES = "src/data/articles.ts"  # loaded on article pages only, so its extra characters get their own files
-text = "".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob("src/**/*.ts*", recursive=True)) if p != ARTICLES)
-articles = open(ARTICLES, encoding="utf-8").read()
+read = lambda paths: "".join(open(p, encoding="utf-8").read() for p in sorted(paths))
+ARTICLES = {"src/data/articles.ts", *glob.glob("src/cards/*.ts*")}  # article pages only, so their extra characters get their own files
+text = read(set(glob.glob("src/**/*.ts*", recursive=True)) - ARTICLES)
+articles = read(ARTICLES)
 han = {ord(c) for c in text if ord(c) >= 0x3000} | {ord(c) for c in "，。；：、（）　｜→↓"}
 extra = {ord(c) for c in articles if ord(c) >= 0x3000} - han
-bold = {ord(c) for h in re.findall(r'h: "([^"]*)"|\["([^"]*)"', articles) for c in "".join(h)} & extra
 latin = set(range(0x20, 0x7F)) | set(range(0xA0, 0x100)) | {ord(c) for c in "–—‘’“”…·"}
 
 
@@ -44,7 +43,7 @@ def cut(src, dst, chars, weight):
 cut(song, "src/fonts/song-500.woff2", han, 500)
 cut(song, "src/fonts/song-900.woff2", han, 900)
 cut(song, "src/fonts/text-500.woff2", extra, 500)
-cut(song, "src/fonts/text-900.woff2", bold, 900)
+cut(song, "src/fonts/text-900.woff2", extra, 900)
 cut(stix, "src/fonts/stix-400.woff2", latin, 400)
 cut(stix, "src/fonts/stix-700.woff2", latin, 700)
 io.open("src/fonts/charset-text.txt", "w", encoding="utf-8").write("".join(chr(c) for c in sorted(extra)) + "\n")

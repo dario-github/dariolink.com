@@ -4,6 +4,7 @@ import { RESEARCH } from "@/data/research";
 import { FEATURED, UI } from "@/data/site";
 import { WRITING } from "@/data/writing";
 import ArticleList from "@/components/ArticleList";
+import Breadth from "@/components/Breadth";
 import Contact from "@/components/Contact";
 import { LayersFigure } from "@/components/Figures";
 import Projects from "@/components/Projects";
@@ -50,6 +51,7 @@ export default function Home({ locale }: { locale: Locale }) {
             <p><b>{t.abstract}</b>{cv.abstract}</p>
           </section>
 
+          <Breadth locale={locale} label={`${zh ? "图" : "Fig."} 1`} />
           <Timeline locale={locale} />
           <p className="more">
             <a href={`/${locale}/cv`}>{ui.fullCv}</a>
@@ -68,7 +70,7 @@ export default function Home({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ol>
-            <LayersFigure locale={locale} label={`${zh ? "图" : "Fig."} 1`} />
+            <div className="wm"><LayersFigure locale={locale} label={`${zh ? "图" : "Fig."} 2`} /></div>
           </section>
 
           <section id="writing">
