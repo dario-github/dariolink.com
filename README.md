@@ -14,7 +14,7 @@ It has two readers:
 | `src/data/cv.ts` | Résumé text, both languages |
 | `src/data/research.ts` | Research entries, both languages |
 | `src/data/writing.ts`, `src/data/articles.ts` | Article titles and summaries; article text |
-| `src/cards/` | The figures of each article, built from a small set of HTML and SVG parts |
+| `src/scenes/` | The drawings and charts in the articles and on the homepage: SVG and HTML, no images |
 | `public/mark.svg` | Watermark laid over articles and figures |
 | `src/components/Home.tsx`, `src/components/Paper.tsx` | The introduction and the résumé |
 | `src/components/Figures.tsx`, `src/components/Charts.tsx` | Figures: SVG with a list version for phones, and small HTML charts |
@@ -35,4 +35,4 @@ After adding new Chinese characters, rebuild the fonts with `scripts/subset-font
 
 ## Rights
 
-Text and figures © Dongcheng Zhang (章东丞), all rights reserved. Please do not republish them without permission. Fonts are under the SIL Open Font License 1.1.
+Text and figures © Dongcheng Zhang (章东丞), all rights reserved. Please do not republish them without permission. Fonts are under the SIL Open Font License 1.1. Some small icons come from Phosphor Icons, MIT licence (`src/scenes/LICENSE-phosphor.txt`).

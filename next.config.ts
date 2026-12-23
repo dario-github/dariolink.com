@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { MOVED } from "./src/data/writing";
+import { MERGED, MOVED } from "./src/data/writing";
 
 /** Pages of earlier versions of the site keep working as links. */
 const FOLDED: Record<string, string> = {
@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     const rules = [
       ...Object.entries(FOLDED).map(([path, target]) => [`/:locale(zh|en)/${path}`, `/:locale${target}`]),
       ...MOVED.map((slug) => [`/:locale(zh|en)/fieldnotes/${slug}`, `/zh/writing/${slug}`]),
+      ...Object.entries(MERGED).flatMap(([old, slug]) => ["fieldnotes", "writing"].map((dir) => [`/:locale(zh|en)/${dir}/${old}`, `/zh/writing/${slug}`])),
       ["/:locale(zh|en)/fieldnotes/:slug", "/:locale/writing"],
       ["/en/writing/:slug", "/zh/writing/:slug"],
     ];

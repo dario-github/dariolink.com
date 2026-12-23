@@ -5,7 +5,7 @@ import { ARTICLES } from "../src/data/articles.ts";
 import { CV, LINKEDIN } from "../src/data/cv.ts";
 import { RESEARCH, RESEARCH_TEXT } from "../src/data/research.ts";
 import { FEATURED, UI } from "../src/data/site.ts";
-import { GROUPS, WRITING } from "../src/data/writing.ts";
+import { GROUPS, MERGED, WRITING } from "../src/data/writing.ts";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -44,8 +44,8 @@ test("every Chinese character is in a font subset", () => {
   const missing = (text, charset) => [...new Set(text)].filter((c) => c.codePointAt(0) >= 0x3000 && c !== "鿿" && !charset.has(c));
   const pages = strings([CV, UI, WRITING, GROUPS, RESEARCH, RESEARCH_TEXT]).join("") + read("src/components/Figures.tsx") + read("src/components/Charts.tsx");
   assert.deepEqual(missing(pages, site), []);
-  const cards = readdirSync(new URL("src/cards/", root)).map((f) => read(`src/cards/${f}`)).join("");
-  assert.deepEqual(missing(strings(ARTICLES).join("") + cards, withArticles), []);
+  const drawings = readdirSync(new URL("src/scenes/", root)).map((f) => read(`src/scenes/${f}`)).join("");
+  assert.deepEqual(missing(strings(ARTICLES).join("") + drawings, withArticles), []);
 });
 
 test("every listed article has a text, a date and an origin note", () => {
@@ -55,8 +55,24 @@ test("every listed article has a text, a date and an origin note", () => {
     assert.match(ARTICLES[a.slug].origin, /写于/, a.slug);
   }
   for (const slug of FEATURED) assert.ok(ARTICLES[slug], slug);
-  const [cards, covers] = [read("src/cards/index.ts"), read("src/components/Covers.tsx")];
-  for (const a of WRITING) for (const file of [cards, covers]) assert.ok(file.includes(`"${a.slug}"`), a.slug);
+  const covers = read("src/components/Covers.tsx");
+  for (const a of WRITING) assert.ok(covers.includes(`"${a.slug}"`), a.slug);
+});
+
+test("every article has a drawing, and every drawing is used", () => {
+  const listed = read("src/scenes/index.ts").split("ART: ")[1];
+  const names = new Set([...listed.matchAll(/(?:"([\w-]+)"|\b([a-z]\w*)): [A-Z]/g)].map((m) => m[1] ?? m[2]));
+  const used = new Set();
+  for (const [slug, { body }] of Object.entries(ARTICLES)) {
+    const parts = body.filter((x) => typeof x !== "string");
+    assert.ok(parts.some((x) => "art" in x || "figure" in x), slug);
+    for (const x of parts) if ("art" in x) { assert.ok(names.has(x.art), x.art); used.add(x.art); }
+  }
+  assert.deepEqual([...names].filter((n) => !used.has(n)), []);
+});
+
+test("notes that were merged point to an article", () => {
+  for (const [old, slug] of Object.entries(MERGED)) { assert.ok(ARTICLES[slug], slug); assert.equal(ARTICLES[old], undefined); }
 });
 
 test("research entries match across languages and link to real articles", () => {

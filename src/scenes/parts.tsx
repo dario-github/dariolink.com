@@ -1,27 +1,8 @@
-import { Children, type CSSProperties, type ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 
-/* Building blocks for the article cards. Everything is HTML first, so labels keep their size on a phone. */
+/* Small charts made of HTML, so that their labels keep their size on a phone. */
 
 export type Tone = "a" | "b" | "c" | "miss" | "seen" | "warn" | "plain";
-
-/** One block: a sentence that states the point, a figure, and a short note. */
-export function Panel({ title, wide, note, children }: { title: string; wide?: boolean; note?: ReactNode; children: ReactNode }) {
-  return (
-    <section className={wide ? "panel wide" : "panel"}>
-      <h2>{title}</h2>
-      <div className="view">{children}</div>
-      {note && <p className="note">{note}</p>}
-    </section>
-  );
-}
-
-export function Arrow() {
-  return (
-    <svg className="arrow" viewBox="0 0 26 12" aria-hidden="true">
-      <path d="M0 6H22M17 1.5L23.5 6L17 10.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
 
 /** Drawn marks, so that yes, no and unknown differ by shape as well as colour. */
 export function Mark({ kind }: { kind: "yes" | "no" | "ask" }) {
@@ -33,30 +14,10 @@ export function Mark({ kind }: { kind: "yes" | "no" | "ask" }) {
   );
 }
 
-export interface Step { t: ReactNode; d?: ReactNode; tone?: Tone }
-
-function Box({ t, d, tone = "plain" }: Step) {
-  return <div className="box" data-tone={tone}><b>{t}</b>{d && <span>{d}</span>}</div>;
-}
-
-/** Boxes joined by arrows. A nested list puts several boxes in the same position. */
-export function Flow({ steps, down }: { steps: (Step | Step[])[]; down?: boolean }) {
-  return (
-    <div className={down ? "flow down" : "flow"}>
-      {steps.map((s, i) => (
-        <div className="step" key={i}>
-          {i > 0 && <Arrow />}
-          <div className="boxes">{(Array.isArray(s) ? s : [s]).map((b, j) => <Box key={j} {...b} />)}</div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /** One square per case. */
 export function Squares({ parts, label, cols = 25, size }: { parts: { n: number; tone: Tone }[]; label: string; cols?: number; size?: number }) {
   return (
-    <div className="squares" role="img" aria-label={label} style={{ gridTemplateColumns: `repeat(${cols}, ${size ? `${size}px` : "1fr"})` }}>
+    <div className="squares" role="img" aria-label={label} style={{ gridTemplateColumns: `repeat(${cols}, ${size ? `calc(${size}px * var(--square, 1))` : "1fr"})` }}>
       {parts.flatMap((p, i) => Array.from({ length: p.n }, (_, j) => <i key={`${i}-${j}`} data-tone={p.tone} />))}
     </div>
   );
@@ -81,17 +42,6 @@ export function Bars({ rows, max, unit = "" }: { rows: { name: string; value: nu
   );
 }
 
-/** A small ruled table. The first row is the heading, the first column names the row. */
-export function Table({ rows, fit }: { rows: ReactNode[][]; fit?: boolean }) {
-  const [head, ...body] = rows;
-  return (
-    <table className={fit ? "cells fit" : "cells"}>
-      <thead><tr>{head.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
-      <tbody>{body.map((r, i) => <tr key={i}>{r.map((c, j) => (j ? <td key={j}>{c}</td> : <th key={j} scope="row">{c}</th>))}</tr>)}</tbody>
-    </table>
-  );
-}
-
 export function Key({ items }: { items: [tone: Tone, text: string][] }) {
   return <ul className="key">{items.map(([tone, text]) => <li key={text}><i data-tone={tone} />{text}</li>)}</ul>;
 }
@@ -102,18 +52,6 @@ export function Say({ lines }: { lines: { who: ReactNode; text: ReactNode; tone?
     <ol className="say">
       {lines.map((l, i) => <li key={i} data-side={l.side}><b>{l.who}</b><p data-tone={l.tone ?? "plain"}>{l.text}</p></li>)}
     </ol>
-  );
-}
-
-/** Several short flows with aligned columns, under shared headings. */
-export function Lanes({ heads, rows, cols }: { heads: string[]; rows: Step[][]; cols?: string }) {
-  return (
-    <div className="lanes" data-named={cols ? true : undefined} style={{ "--cols": cols ?? `repeat(${heads.length}, minmax(0, 1fr))` } as CSSProperties}>
-      <div className="lane heads">{heads.map((h) => <span key={h || "name"}>{h}</span>)}</div>
-      {rows.map((r, i) => (
-        <div className="lane" key={i}>{r.map((b, j) => <div className="step" key={j}>{j > 0 && <Arrow />}<div className="boxes"><Box {...b} /></div></div>)}</div>
-      ))}
-    </div>
   );
 }
 
@@ -142,4 +80,11 @@ export function Lines({ widths, lit, label }: { widths: number; lit: number[]; l
 /** Figures side by side; one under another on a phone. */
 export function Pair({ children }: { children: ReactNode }) {
   return <div className="pair">{Children.map(children, (c) => <div>{c}</div>)}</div>;
+}
+
+/** Labels set under the part of the picture they belong to; `at` is the centre, in per cent of the width. */
+export function Under({ items }: { items: { at: number; n?: ReactNode; t: ReactNode; bad?: boolean }[] }) {
+  /* Half a label, in percent of a phone-wide drawing: names near an edge line up with it there. */
+  const edge = (x: { at: number; t: ReactNode }) => { const half = typeof x.t === "string" ? x.t.length * 2 : 0; return x.at + half > 98 ? "end" : x.at - half < 2 ? "start" : undefined; };
+  return <div className="under-art">{items.map((x, i) => <span key={i} data-bad={x.bad || undefined} data-edge={edge(x)} style={{ marginLeft: `${x.at}%` }}>{x.n !== undefined && <b>{x.n}</b>}{x.t}</span>)}</div>;
 }

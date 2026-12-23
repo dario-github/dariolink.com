@@ -1,4 +1,4 @@
-/* Drawn figures used by single cards. Geometry is computed here so that counts in a figure match the text. */
+/* Charts and diagrams drawn from data. Geometry is computed here so that counts in a figure match the text. */
 
 const INK = "#1b1b1b";
 const BLUE = "#1f3f7a";
@@ -53,7 +53,6 @@ export function KnowledgeGraph({ only }: { only?: boolean }) {
     </svg>
   );
 }
-export const GRAPH_LIT = GRAPH.lit.length;
 
 /* ── Room seen from above, four camera positions ── */
 
@@ -204,17 +203,12 @@ export function PingPong() {
 
 /* ── Fast loop, slow loop ── */
 
-export function LoopSpeed() {
-  const row = (y: number, n: number, colour: string) => {
-    const w = 640 / n;
-    return Array.from({ length: n }, (_, i) => (
-      <path key={`${y}-${i}`} d={`M${r1(i * w + 1)} ${y}a${r1(w / 2 - 1)} ${Math.min(26, r1(w / 2))} 0 0 1 ${r1(w - 2)} 0`} fill="none" stroke={colour} strokeWidth="2" />
-    ));
-  };
+export function LoopSpeed({ n, slow }: { n: number; slow?: boolean }) {
+  const w = 640 / n;
   return (
-    <svg viewBox="0 0 642 88" role="img" aria-label="同样长的时间里，反馈快的语言转了二十四圈，慢的转了五圈">
-      {row(34, 24, BLUE)}<path d="M0 34H640" stroke={INK} strokeWidth="1" />
-      {row(82, 5, RED)}<path d="M0 82H640" stroke={INK} strokeWidth="1" />
+    <svg viewBox="0 0 640 34" role="img" aria-label={`同样长的时间里转了 ${n} 圈`}>
+      {Array.from({ length: n }, (_, i) => <path key={i} d={`M${r1(i * w + 1)} 32a${r1(w / 2 - 1)} ${Math.min(28, r1(w / 2))} 0 0 1 ${r1(w - 2)} 0`} fill="none" stroke={slow ? RED : BLUE} strokeWidth="2" />)}
+      <path d="M0 32.5H640" stroke={INK} strokeWidth="1" />
     </svg>
   );
 }
@@ -274,43 +268,6 @@ export function ArrayShapes() {
       {[0, 1, 2, 3].map((i) => cell(334, 20 + i * 26, `c${i}`))}
       {[[72, "(4,)", RED], [224, "(1, 4)", BLUE], [346, "(4, 1)", BLUE]].map(([x, t, c]) => <text key={t} x={x} y="150" fontSize="16" fontWeight="700" textAnchor="middle" fill={String(c)}>{t}</text>)}
       <text x="72" y="169" fontSize="14" textAnchor="middle" fill={INK}>numpy 默认</text><text x="286" y="169" fontSize="14" textAnchor="middle" fill={INK}>MATLAB 里总是二维</text>
-    </svg>
-  );
-}
-
-/* ── Three rings: the closer to the centre, the harder to change ── */
-
-export function Rings() {
-  const rings: [r: number, fill: string, name: string, rule: string, y: number][] = [
-    [104, "#eaf0f8", "创作词汇", "随时能加", 54], [72, PALE, "业务对象", "可以增加", 118], [38, BLUE, "钱和权限", "固定不变", 182],
-  ];
-  return (
-    <svg viewBox="0 0 400 236" role="img" aria-label="三个同心圆，最里面是钱和权限，固定不变；中间是业务对象，可以增加；最外面是创作词汇，随时能加">
-      {rings.map(([r, fill]) => <circle key={r} cx="122" cy="118" r={r} fill={fill} stroke={BLUE} strokeWidth="1.3" />)}
-      {rings.map(([r, , name, rule, y], i) => {
-        const x = [122 + 74, 122 + 62, 122 + 22][i];
-        const py = [118 - 52, 118, 118 + 18][i];
-        return (
-          <g key={name}>
-            <path d={`M${x} ${py}L262 ${y}`} stroke={INK} strokeWidth="1" /><circle cx={x} cy={py} r="3" fill={r === 38 ? "#fff" : INK} stroke={INK} />
-            <text x="270" y={y - 2} fontSize="16" fontWeight="700" fill={INK}>{name}</text><text x="270" y={y + 18} fontSize="15" fill={r === 38 ? RED : "#5b616a"}>{rule}</text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-/* ── A shot keeps pointing at the version it was made with ── */
-
-export function Versions() {
-  const box = (x: number, y: number, w: number, t: string, on?: boolean) => <g key={t}><rect x={x} y={y} width={w} height="36" fill={on ? BLUE : "#fff"} stroke={BLUE} strokeWidth="1.3" /><text x={x + w / 2} y={y + 23} fontSize="15" fontWeight="700" textAnchor="middle" fill={on ? "#fff" : INK}>{t}</text></g>;
-  return (
-    <svg viewBox="0 0 400 204" role="img" aria-label="镜头一用的是角色第一版，镜头二用的是角色第二版；角色改了以后，镜头一仍然指向第一版">
-      {box(16, 26, 118, "镜头一")}{box(16, 140, 118, "镜头二")}{box(262, 26, 122, "角色，第一版")}{box(262, 140, 122, "角色，第二版", true)}
-      {[44, 158].map((y) => <path key={y} d={`M136 ${y}H258M251 ${y - 4.5}L258 ${y}L251 ${y + 4.5}`} fill="none" stroke={BLUE} strokeWidth="1.5" />)}
-      <path d="M323 64V136M318.5 129L323 136L327.5 129" fill="none" stroke={INK} strokeWidth="1.3" /><text x="314" y="105" fontSize="14.5" textAnchor="end" fill={INK}>换了外观</text>
-      {["用的是", "用的是"].map((t, i) => <text key={i} x="197" y={i ? 150 : 36} fontSize="14" textAnchor="middle" fill="#5b616a">{t}</text>)}
     </svg>
   );
 }

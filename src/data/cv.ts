@@ -40,7 +40,7 @@ export interface Cv {
   abstract: string;
   keywords: string;
   /** Three projects, each followed from the business problem to the result. A cell can cover several stages. */
-  breadth: { caption: string; heads: string[]; rows: { name: string; org: string; cells: { t: string; span?: number }[] }[] };
+  breadth: { caption: string; note: string; heads: string[]; rows: { name: string; org: string; cells: { pic: string; s: string; t: string; span?: number }[] }[] };
   timeline: { period: string; org: string; note: string; role: string; focus: string; result: string }[];
   employers: Employer[];
   projects: Project[];
@@ -76,19 +76,20 @@ export const CV: Record<Locale, Cv> = {
       "AI 平台；大模型 Agent；多 Agent 协同；上下文工程；Harness；MCP；RAG；长期记忆；多模态生成；AI 编程；对照与消融实验；知识本体；知识图谱；因果推断",
     breadth: {
       caption: "三个项目，从业务问题一路做到投入使用",
+      note: "图形为示意",
       heads: ["业务", "产品", "需求", "开发", "管理", "结果"],
       rows: [
         { name: "多模态 AI 平台", org: "中文在线", cells: [
-          { t: "有人要精细控制，有人要批量出结果" }, { t: "对标 7 家同类产品，定为一套引擎、一套资产库" }, { t: "写清平台的对象、关系、动作和约束" },
-          { t: "提出五层生成架构，用多 Agent 体系开发" }, { t: "产品和研发一起负责，向 CTO 汇报" }, { t: "从零到投产，单段视频生成次数降约三成" },
+          { pic: "two", s: "要细调，也要量产", t: "有人要精细控制，有人要批量出结果" }, { pic: "seven", s: "看 7 家，定一套", t: "对标 7 家同类产品，定为一套引擎、一套资产库" }, { pic: "model", s: "写清对象和约束", t: "写清平台的对象、关系、动作和约束" },
+          { pic: "layers", s: "五层架构", t: "提出五层生成架构，用多 Agent 体系开发" }, { pic: "tree", s: "产品研发一起管", t: "产品和研发一起负责，向 CTO 汇报" }, { pic: "fewer", s: "少生成约三成", t: "从零到投产，单段视频生成次数降约三成" },
         ] },
         { name: "内部 AI 平台", org: "蓝色光标", cells: [
-          { t: "各团队的 AI 工具零散，没有统一平台" }, { t: "从零做成低代码 SaaS，把工具收进来" }, { t: "业务人员要能自己编排、调试、调参数" },
-          { t: "工具经 MCP 网关接入，路线转向 Agent + MCP" }, { t: "带 10 人技术团队，给集团试点组做 3 轮培训" }, { t: "业务人员自己就能搭 Agent" },
+          { pic: "scattered", s: "工具零散", t: "各团队的 AI 工具零散，没有统一平台" }, { pic: "gathered", s: "收进一个平台", t: "从零做成低代码 SaaS，把工具收进来" }, { pic: "tune", s: "业务自己能调", t: "业务人员要能自己编排、调试、调参数" },
+          { pic: "hub", s: "一个网关接入", t: "工具经 MCP 网关接入，路线转向 Agent + MCP" }, { pic: "team", s: "带 10 人", t: "带 10 人技术团队，给集团试点组做 3 轮培训" }, { pic: "build", s: "业务自己搭 Agent", t: "业务人员自己就能搭 Agent" },
         ] },
         { name: "图文生产和审稿", org: "蓝色光标", cells: [
-          { t: "去业务团队驻场，看人怎么做" }, { t: "按看到的流程，定哪些环节交给 Agent", span: 2 },
-          { t: "带技术团队开发，用在重点客户项目", span: 2 }, { t: "图文效率提升约 90%，成本降约 50%" },
+          { pic: "watch", s: "驻场看流程", t: "去业务团队驻场，看人怎么做" }, { pic: "split", s: "哪几步交给 Agent", t: "按看到的流程，定哪些环节交给 Agent", span: 2 },
+          { pic: "ship", s: "带队做进客户项目", t: "带技术团队开发，用在重点客户项目", span: 2 }, { pic: "gain", s: "效率 +90%\n成本 −50%", t: "图文效率提升约 90%，成本降约 50%" },
         ] },
       ],
     },
@@ -220,19 +221,20 @@ export const CV: Record<Locale, Cv> = {
       "AI platforms; LLM agents; multi-agent systems; context engineering; harness; MCP; RAG; long-term memory; multimodal generation; AI coding; controlled and ablation experiments; ontology; knowledge graphs; causal inference",
     breadth: {
       caption: "Three projects, followed from the business problem to real use",
+      note: "Drawings are schematic",
       heads: ["Business", "Product", "Requirements", "Engineering", "Management", "Result"],
       rows: [
         { name: "Multimodal AI platform", org: "COL", cells: [
-          { t: "Some users want fine control, others want results in bulk" }, { t: "Compared 7 products, then chose one engine and one asset library" }, { t: "Defined objects, relations, actions and constraints" },
-          { t: "Proposed the five-layer architecture; built with a multi-agent system" }, { t: "Own product and engineering; report to the CTO" }, { t: "From zero to production; about 30% fewer generations per clip" },
+          { pic: "two", s: "Fine control and bulk", t: "Some users want fine control, others want results in bulk" }, { pic: "seven", s: "7 compared, 1 chosen", t: "Compared 7 products, then chose one engine and one asset library" }, { pic: "model", s: "Objects and limits", t: "Defined objects, relations, actions and constraints" },
+          { pic: "layers", s: "Five layers", t: "Proposed the five-layer architecture; built with a multi-agent system" }, { pic: "tree", s: "Product + engineering", t: "Own product and engineering; report to the CTO" }, { pic: "fewer", s: "30% fewer generations", t: "From zero to production; about 30% fewer generations per clip" },
         ] },
         { name: "Internal AI platform", org: "BlueFocus", cells: [
-          { t: "Each team had its own AI tools and no shared platform" }, { t: "A low-code SaaS platform that brings the tools together" }, { t: "Business staff orchestrate, debug and tune by themselves" },
-          { t: "One MCP gateway; moved the team to Agent + MCP" }, { t: "Led a technical team of 10; trained the group's pilot teams" }, { t: "Business teams build their own agents" },
+          { pic: "scattered", s: "Scattered tools", t: "Each team had its own AI tools and no shared platform" }, { pic: "gathered", s: "One platform", t: "A low-code SaaS platform that brings the tools together" }, { pic: "tune", s: "Staff tune it", t: "Business staff orchestrate, debug and tune by themselves" },
+          { pic: "hub", s: "One gateway", t: "One MCP gateway; moved the team to Agent + MCP" }, { pic: "team", s: "Team of 10", t: "Led a technical team of 10; trained the group's pilot teams" }, { pic: "build", s: "Staff build agents", t: "Business teams build their own agents" },
         ] },
         { name: "Content production and review", org: "BlueFocus", cells: [
-          { t: "Sat with the business team to see how people work" }, { t: "Decided which steps to hand to agents, based on what we saw", span: 2 },
-          { t: "Led the technical team that built it; used on a key client project", span: 2 }, { t: "Production about 90% more efficient, at about 50% lower cost" },
+          { pic: "watch", s: "Watch the work", t: "Sat with the business team to see how people work" }, { pic: "split", s: "Which steps go to agents", t: "Decided which steps to hand to agents, based on what we saw", span: 2 },
+          { pic: "ship", s: "Shipped to a client", t: "Led the technical team that built it; used on a key client project", span: 2 }, { pic: "gain", s: "+90% output\n−50% cost", t: "Production about 90% more efficient, at about 50% lower cost" },
         ] },
       ],
     },

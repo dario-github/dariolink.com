@@ -15,7 +15,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 song, stix = sys.argv[1:3]
 read = lambda paths: "".join(open(p, encoding="utf-8").read() for p in sorted(paths))
-ARTICLES = {"src/data/articles.ts", *glob.glob("src/cards/*.ts*")}  # article pages only, so their extra characters get their own files
+ARTICLES = {"src/data/articles.ts", *glob.glob("src/scenes/*.ts*")}  # article pages only, so their extra characters get their own files
 text = read(set(glob.glob("src/**/*.ts*", recursive=True)) - ARTICLES)
 articles = read(ARTICLES)
 han = {ord(c) for c in text if ord(c) >= 0x3000} | {ord(c) for c in "，。；：、（）　｜→↓"}

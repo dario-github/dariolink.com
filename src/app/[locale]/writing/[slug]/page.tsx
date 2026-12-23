@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { AgreementFigure, BlanketFigure, ThirtyFigure } from "@/components/Charts";
 import SiteNav from "@/components/SiteNav";
-import { CARDS } from "@/cards";
+import Title from "@/components/Title";
+import { ART } from "@/scenes";
 import { ARTICLES, type Part } from "@/data/articles";
 import { CV } from "@/data/cv";
 import { pageMeta } from "@/data/meta";
@@ -39,10 +40,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const FIGURES = { blanket: BlanketFigure, agreement: AgreementFigure, thirty: ThirtyFigure };
 
+/** Turns **phrase** into bold. */
+const rich = (s: string): ReactNode => s.split("**").map((x, i) => (i % 2 ? <strong key={i}>{x}</strong> : x));
+
 function render(part: Part, i: number): ReactNode {
-  if (typeof part === "string") return <p key={i}>{part}</p>;
-  if ("h" in part) return <h2 key={i}>{part.h}</h2>;
-  if ("list" in part) return <ul key={i}>{part.list.map((x) => <li key={x}>{x}</li>)}</ul>;
+  if (typeof part === "string") return <p key={i}>{rich(part)}</p>;
+  if ("h" in part) return <h2 key={i} id={`s${i}`}>{part.h}</h2>;
+  if ("list" in part) return <ul key={i}>{part.list.map((x) => <li key={x}>{rich(x)}</li>)}</ul>;
+  if ("art" in part) {
+    const Art = ART[part.art];
+    return <figure key={i} className="art"><Art />{part.caption && <figcaption>{part.caption}</figcaption>}</figure>;
+  }
   if ("table" in part) {
     const [head, ...rows] = part.table;
     return (
@@ -65,7 +73,7 @@ export default async function Page({ params }: Props) {
   const article = ARTICLES[slug];
   if (!meta || !article) notFound();
   const ui = UI.zh;
-  const Card = CARDS[slug];
+  const heads = article.body.flatMap((x, i) => (typeof x !== "string" && "h" in x ? [{ i, h: x.h }] : []));
   const [newer, older] = [WRITING[index - 1], WRITING[index + 1]];
   const [y, m, d] = meta.date.split("-").map(Number);
   const jsonLd = {
@@ -78,22 +86,17 @@ export default async function Page({ params }: Props) {
     <div className={text.variable}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteNav locale="zh" current="writing" other="/en/writing" />
-      <main className={Card ? "article poster" : "article"} id="content">
+      <main className="article" id="content">
+        <nav className="toc" aria-label="本文目录">
+          {heads.length > 1 && <><p>本文</p><ol>{heads.map((x) => <li key={x.i}><a href={`#s${x.i}`}>{x.h}</a></li>)}</ol></>}
+        </nav>
         <article className="wm">
           <header>
-            <h1>{meta.title}</h1>
-            {Card && <p className="take">{meta.summary}</p>}
+            <h1><Title text={meta.title} /></h1>
+            <p className="take">{meta.summary}</p>
             <p className="meta"><time dateTime={meta.date}>{y} 年 {m} 月 {d} 日</time><span>{GROUPS[meta.group].zh}</span></p>
           </header>
-          {Card ? (
-            <>
-              <div className="panels"><Card /></div>
-              <details className="fulltext" open={article.body.length === 1}>
-                <summary>{meta.group === "notes" ? "原文" : "文字版"}</summary>
-                <div>{article.body.map(render)}</div>
-              </details>
-            </>
-          ) : article.body.map(render)}
+          {article.body.map(render)}
           {article.refs && (
             <section className="references">
               <h2>{ui.refs}</h2>

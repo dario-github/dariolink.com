@@ -4,7 +4,7 @@ import { RESEARCH } from "@/data/research";
 import { FEATURED, UI } from "@/data/site";
 import { WRITING } from "@/data/writing";
 import ArticleList from "@/components/ArticleList";
-import Breadth from "@/components/Breadth";
+import Range from "@/scenes/Range";
 import Contact from "@/components/Contact";
 import { LayersFigure } from "@/components/Figures";
 import Projects from "@/components/Projects";
@@ -45,19 +45,19 @@ export default function Home({ locale }: { locale: Locale }) {
               <a href={GITHUB}>GitHub</a>
               <a href={LINKEDIN}>LinkedIn</a>
             </p>
+            <p className="doors">
+              <a href={PDF}>{t.pdf}</a>
+              <a href={`/${locale}/cv`}>{ui.fullCv}</a>
+              <a href={`/${locale}/writing`}>{zh ? "看文章" : "Articles"}</a>
+            </p>
           </header>
 
           <section id="abstract" className="abstract">
             <p><b>{t.abstract}</b>{cv.abstract}</p>
           </section>
 
-          <Breadth locale={locale} label={`${zh ? "图" : "Fig."} 1`} />
+          <Range locale={locale} label={`${zh ? "图" : "Fig."} 1`} />
           <Timeline locale={locale} />
-          <p className="more">
-            <a href={`/${locale}/cv`}>{ui.fullCv}</a>
-            <a href={PDF}>{t.pdf}</a>
-            <a href={TEXT}>{t.text}</a>
-          </p>
 
           <section id="research">
             <h2><i>1</i>{ui.research}<a className="aside" href={`/${locale}/research`}>{ui.allResearch}</a></h2>
