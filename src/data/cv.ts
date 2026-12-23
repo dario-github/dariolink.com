@@ -47,7 +47,7 @@ export interface Cv {
     | "abstract" | "keywords" | "contents" | "work" | "oss" | "contact" | "education" | "email"
     | "table1" | "period" | "org" | "role" | "focus" | "outcome"
     | "problem" | "design" | "result" | "project" | "what" | "selfTest"
-    | "pdf" | "text" | "textNote" | "switchLocale" | "updated",
+    | "pdf" | "text" | "textNote" | "updated",
     string
   >;
 }
@@ -184,7 +184,7 @@ export const CV: Record<Locale, Cv> = {
       abstract: "摘要", keywords: "关键词", contents: "目录", work: "工作经历", oss: "开源项目", contact: "教育与联系", education: "教育", email: "邮箱",
       table1: "工作经历和教育", period: "时间", org: "单位", role: "职务", focus: "方向", outcome: "结果",
       problem: "要解决的问题", design: "设计与做法", result: "结果与进度", project: "项目", what: "内容", selfTest: "自测结果与特点",
-      pdf: "PDF 简历", text: "纯文字版", textNote: "更详细的纯文字版，供招聘方的 AI 助手阅读：", switchLocale: "English", updated: "更新于 2026 年 12 月",
+      pdf: "PDF 简历", text: "纯文字版", textNote: "更详细的纯文字版，供招聘方的 AI 助手阅读：", updated: "更新于 2026 年 12 月",
     },
   },
   en: {
@@ -310,7 +310,7 @@ export const CV: Record<Locale, Cv> = {
       abstract: "Abstract", keywords: "Keywords", contents: "Contents", work: "Experience", oss: "Open source", contact: "Education and contact", education: "Education", email: "Email",
       table1: "Experience and education", period: "Period", org: "Organization", role: "Role", focus: "Focus", outcome: "Outcome",
       problem: "Problem", design: "Design", result: "Result or status", project: "Project", what: "What it does", selfTest: "Self-tested results and features",
-      pdf: "PDF (Chinese)", text: "Plain text (Chinese)", textNote: "Longer plain-text version for recruiters' AI assistants (Chinese):", switchLocale: "中文", updated: "Updated December 2026",
+      pdf: "PDF (Chinese)", text: "Plain text (Chinese)", textNote: "Longer plain-text version for recruiters' AI assistants (Chinese):", updated: "Updated December 2026",
     },
   },
 };

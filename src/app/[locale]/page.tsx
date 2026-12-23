@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
-import Paper from "@/components/Paper";
+import Home from "@/components/Home";
 
-export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  return <Paper locale={locale as Locale} />;
+  return <Home locale={locale as Locale} />;
 }

@@ -1,20 +1,22 @@
 # dariolink.com
 
-Source of [dariolink.com](https://www.dariolink.com), my one-page résumé site typeset like a paper, in Chinese and English.
+Source of [dariolink.com](https://www.dariolink.com), a personal site typeset like a paper, in Chinese and English.
 
 It has two readers:
 
-- **People** get `/zh` and `/en`: a table of roles, two figures, and one row per piece of work (problem, design, result).
+- **People** get a one-page introduction at `/zh` and `/en`, with `/research` (method, numbers and limits of each study), `/writing` (articles in Chinese, with English summaries) and `/cv` (the full résumé).
 - **AI assistants** get [`/resume.md`](https://www.dariolink.com/resume.md), a longer plain-text version, listed in [`/llms.txt`](https://www.dariolink.com/llms.txt).
 
 ## Structure
 
 | Path | What it holds |
 |---|---|
-| `src/data/cv.ts` | All page text, both languages |
-| `src/components/Paper.tsx` | The page |
-| `src/components/Figures.tsx` | The two figures: SVG on wide screens, a list on phones |
-| `src/fonts/` | Noto Serif SC and STIX Two Text, cut down to the characters used |
+| `src/data/cv.ts` | Résumé text, both languages |
+| `src/data/research.ts` | Research entries, both languages |
+| `src/data/writing.ts`, `src/data/articles.ts` | Article titles and summaries; article text |
+| `src/components/Home.tsx`, `src/components/Paper.tsx` | The introduction and the résumé |
+| `src/components/Figures.tsx`, `src/components/Charts.tsx` | Figures: SVG with a list version for phones, and small HTML charts |
+| `src/fonts/` | Noto Serif SC and STIX Two Text, cut down to the characters used. `text-*` holds the extra characters of the articles |
 | `public/resume.md`, `public/cv.pdf` | Plain-text and PDF versions |
 
 ## Development

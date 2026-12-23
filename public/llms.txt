@@ -9,8 +9,10 @@ Head of Product & Engineering, AI Platform. In AI since 2018, with a background 
 - [Two-page PDF (Chinese)](https://www.dariolink.com/cv.pdf)
 
 ## Pages
-- https://www.dariolink.com/zh — 中文
-- https://www.dariolink.com/en — English
+- https://www.dariolink.com/zh and https://www.dariolink.com/en: introduction, in Chinese and English
+- https://www.dariolink.com/zh/research and https://www.dariolink.com/en/research: six research topics with method, numbers and limits, including the paper Owner-Harm (https://arxiv.org/abs/2604.18658)
+- https://www.dariolink.com/zh/writing: articles in Chinese; English summaries at https://www.dariolink.com/en/writing; RSS at https://www.dariolink.com/feed.xml
+- https://www.dariolink.com/zh/cv and https://www.dariolink.com/en/cv: full résumé
 
 ## Contact
 - Email: zdclink@gmail.com

@@ -5,6 +5,8 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { locales, type Locale } from "@/i18n/config";
 import { CV, EMAIL, GITHUB, LINKEDIN } from "@/data/cv";
+import { pageMeta } from "@/data/meta";
+import { SITE } from "@/data/site";
 import "../globals.css";
 
 const latin = localFont({
@@ -41,15 +43,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!locales.includes(locale as Locale)) notFound();
   const cv = CV[locale as Locale];
   const title = locale === "zh" ? `${cv.name}｜${cv.title}` : `${cv.name}, ${cv.title}`;
-  const url = `https://www.dariolink.com/${locale}`;
   return {
-    metadataBase: new URL("https://www.dariolink.com"),
-    title,
-    description: cv.description,
+    metadataBase: new URL(SITE),
     robots: { index: true, follow: true },
-    alternates: { canonical: url, languages: { "zh-CN": "/zh", en: "/en" }, types: { "text/markdown": "/resume.md" } },
-    openGraph: { title, description: cv.description, type: "profile", url },
-    twitter: { card: "summary_large_image", title, description: cv.description },
+    ...pageMeta({ locale: locale as Locale, path: "", title, description: cv.description, type: "profile" }),
   };
 }
 
@@ -67,7 +64,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     alumniOf: { "@type": "CollegeOrUniversity", name: "Tongji University", alternateName: "同济大学" },
     description: cv.description,
     email: `mailto:${EMAIL}`,
-    url: `https://www.dariolink.com/${locale}`,
+    url: `${SITE}/${locale}`,
     sameAs: [GITHUB, LINKEDIN],
   };
 

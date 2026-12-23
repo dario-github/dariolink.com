@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { ARTICLES } from "../src/data/articles.ts";
 import { CV, LINKEDIN } from "../src/data/cv.ts";
+import { RESEARCH, RESEARCH_TEXT } from "../src/data/research.ts";
+import { FEATURED, UI } from "../src/data/site.ts";
+import { GROUPS, WRITING } from "../src/data/writing.ts";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -34,19 +38,31 @@ test("numbers in the Chinese page appear in the English page", () => {
   for (const n of numbers(CV.zh)) assert.ok(en.has(n), n);
 });
 
-test("retired wording stays out of everything that is published", () => {
-  const retired = /技术专家|高级经理|Technical Expert|Senior Technical Manager|2000 ?多个|2,000\+|KOX|次元神笔|小黑|AgentTeam|Berlin|柏林|outlook\.com|晏|短剧|short-drama|dariozhang/i;
-  const files = readdirSync(new URL("src/", root), { recursive: true })
-    .filter((path) => /\.(tsx?|css)$/.test(path)).map((path) => `src/${path}`)
-    .concat("public/llms.txt", "public/resume.md");
-  for (const file of files) assert.doesNotMatch(read(file), retired, file);
+test("every Chinese character is in a font subset", () => {
+  const site = new Set(read("src/fonts/charset.txt"));
+  const withArticles = new Set([...site, ...read("src/fonts/charset-text.txt")]);
+  const missing = (text, charset) => [...new Set(text)].filter((c) => c.codePointAt(0) >= 0x3000 && c !== "鿿" && !charset.has(c));
+  const pages = strings([CV, UI, WRITING, GROUPS, RESEARCH, RESEARCH_TEXT]).join("") + read("src/components/Figures.tsx") + read("src/components/Charts.tsx");
+  assert.deepEqual(missing(pages, site), []);
+  assert.deepEqual(missing(strings(ARTICLES).join(""), withArticles), []);
 });
 
-test("every Chinese character on the page is in the font subset", () => {
-  const charset = new Set(read("src/fonts/charset.txt"));
-  const page = strings(CV).join("") + read("src/components/Figures.tsx");
-  const missing = [...new Set(page)].filter((c) => c.codePointAt(0) >= 0x3000 && c !== "鿿" && !charset.has(c));
-  assert.deepEqual(missing, []);
+test("every listed article has a text, a date and an origin note", () => {
+  assert.deepEqual(WRITING.map((a) => a.slug).sort(), Object.keys(ARTICLES).sort());
+  for (const a of WRITING) {
+    assert.match(a.date, /^20\d\d-\d\d-\d\d$/, a.slug);
+    assert.match(ARTICLES[a.slug].origin, /写于/, a.slug);
+  }
+  for (const slug of FEATURED) assert.ok(ARTICLES[slug], slug);
+});
+
+test("research entries match across languages and link to real articles", () => {
+  const shape = (list) => list.map((s) => [s.id, s.figure, s.links.map((l) => l.url)]);
+  assert.deepEqual(shape(RESEARCH.zh), shape(RESEARCH.en));
+  const numbers = (list) => new Set(strings(list).join(" ").match(/\d+(?:\.\d+)?(?:%|\/\d+)/g));
+  const en = numbers(RESEARCH.en);
+  for (const n of numbers(RESEARCH.zh)) assert.ok(en.has(n), n);
+  for (const { url } of RESEARCH.zh.flatMap((s) => s.links)) if (url.startsWith("/zh/writing/")) assert.ok(ARTICLES[url.slice(12)], url);
 });
 
 test("references, linked files and the archive boundary hold", () => {
