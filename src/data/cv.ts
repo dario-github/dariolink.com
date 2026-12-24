@@ -108,7 +108,7 @@ export const CV: Record<Locale, Cv> = {
         note: "上市公司",
         period: "2026.05 至今",
         summary:
-          "向 CTO 汇报，负责公司 AI 平台的产品定义、技术架构和研发交付。另负责业财一体平台，打通公司业务系统和财务系统，产品总监向我汇报。",
+          "向 CTO 汇报，负责公司 AI 平台的产品定义、技术架构和研发交付。另负责业财一体平台，打通合同、结算、付款和核算，产品总监向我汇报。",
         blocks: [
           {
             title: "多模态 AI 平台",
@@ -133,6 +133,14 @@ export const CV: Record<Locale, Cv> = {
               { name: "质量控制", problem: "AI 说做完了，不等于真做完了", design: "写代码的和检查的分开，自报的结果不算数。自动测试、独立审查、故意改错来验证测试、真实环境走查；看产量，也看返工率", result: "自建结论核查器，对照 6 组参数，12 个标注案例多轮重放：错误结论拦下 30/30，误拦 0/10" },
               { name: "实验方法", problem: "规则和提示词越积越多，不知道哪条真有用", design: "按科学实验来做（图 2）：先定判据再取数，两家模型独立评测，分歧回到原始记录裁定；新机制先影子运行，写明样本数和截止日", result: "逐条评测 304 条研发规则和检查，约四分之一判定删除或合并" },
               { name: "模型更新", problem: "新模型几周出一批，跑分高不等于好用", design: "新模型先重做真实任务，和在用的模型比质量、用时和额度，达标才替换；看做完一件事的总成本，不看单次价格", result: "各家新模型持续试用，按实测结果更新分工" },
+            ],
+          },
+          {
+            title: "业财一体平台",
+            rows: [
+              { name: "流程重构", problem: "一笔业务要过 6 类单据，同一份内容各填一遍，同样的岗位反复审", design: "带产品总监把合同、授权、结算、付款和核算理成一条主线：信息只录一次，后面自动接着用；岗位都保留，合到同一条审批上各看重点，金额大、条款特殊才加审", result: "按测算，流转环节由 28 个合到 7 个" },
+              { name: "规则自动化", problem: "授权靠翻合同核对，付完款还要再录一遍凭证", design: "系统按合同条款核对授权、计算分成、匹配审批路线；签完自动出授权和出入库单据，付款后自动生成会计分录。合同、证件和发票由系统先核，人看结果", result: "授权总目录、结算分析已交付，电子签约联调中，其余分批上线" },
+              { name: "切换与对账", problem: "数据分散在三套系统，出一次报表就要重新核对一次", design: "每笔结算都能追到合同和条款。付款先小额试付；核算两套账并行，逐月对平再切换；按部门分批启用", result: "计划 2027 年一季度全面上线" },
             ],
           },
         ],
@@ -253,7 +261,7 @@ export const CV: Record<Locale, Cv> = {
         note: "listed company",
         period: "May 2026 – now",
         summary:
-          "Report to the CTO. Own product definition, architecture and delivery of the company's AI platform. Also run the business and finance platform, which connects the company's business and finance systems; its product director reports to me.",
+          "Report to the CTO. Own product definition, architecture and delivery of the company's AI platform. Also run the business and finance platform, which joins contracts, settlement, payment and accounting; its product director reports to me.",
         blocks: [
           {
             title: "Multimodal AI platform",
@@ -278,6 +286,14 @@ export const CV: Record<Locale, Cv> = {
               { name: "Quality control", problem: "An agent saying it is done does not mean it is done", design: "The agent that writes is never the one that checks, and self-reported results do not count. Automated tests, independent review, mutation testing and walkthroughs in the real environment. Output is tracked together with rework", result: "Built a claim checker. Across 6 settings and repeated replays of 12 labeled cases, the chosen setting caught 30/30 false claims with 0/10 false alarms" },
               { name: "Experiments", problem: "Rules and prompts pile up, and nobody knows which ones help", design: "Run it like science (Fig. 2): criteria before data, two vendors' models evaluate independently, and disagreements go back to the raw records. New mechanisms run in shadow mode first, with a sample size and an end date", result: "Reviewed 304 rules and checks one by one; about a quarter were marked for removal or merging" },
               { name: "Model updates", problem: "New models arrive every few weeks, and benchmark scores do not show how useful they are", design: "A new model first redoes real tasks and is compared with the current one on quality, time and quota. What counts is the total cost of finishing a task, not the price per call", result: "New models are tried continuously, and roles are reassigned on measured results" },
+            ],
+          },
+          {
+            title: "Business & finance",
+            rows: [
+              { name: "Process redesign", problem: "One deal goes through 6 kinds of documents. The same details are typed into each, and the same roles approve them again and again", design: "With the product director, joined contracts, rights, settlement, payment and accounting into one flow. Details are entered once and reused downstream. Every role stays, on one shared approval where each checks its own points; only large amounts and unusual terms get extra review", result: "Estimated: 28 process steps down to 7" },
+              { name: "Rule automation", problem: "Rights were checked by reading through contracts, and vouchers were typed in again after payment", design: "The system checks rights against the contract terms, calculates revenue shares and picks the approval route. Signing generates the rights and delivery documents; payment generates the accounting entries. The system checks contracts, IDs and invoices first, and people review the result", result: "Rights catalogue and settlement analysis delivered; e-signing in integration testing; the rest ships in stages" },
+              { name: "Cutover and reconciliation", problem: "Data sat in three systems, so every report had to be reconciled from scratch", design: "Every settlement traces back to its contract and clause. Payments start with small trial amounts; two sets of books run in parallel and are reconciled month by month before the switch; departments move over in batches", result: "Full launch planned for Q1 2027" },
             ],
           },
         ],
