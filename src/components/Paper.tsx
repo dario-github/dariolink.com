@@ -103,8 +103,8 @@ export default function Paper({ locale }: { locale: Locale }) {
                 {e.blocks.map((b) => (
                   <div key={b.title || e.id}>
                     <Rows rows={b.rows} labels={t} title={b.title} />
-                    {b.figure === "layers" && <LayersFigure locale={locale} label={`${fig} 1`} />}
-                    {b.figure === "loop" && <LoopFigure locale={locale} label={`${fig} 2`} />}
+                    {b.figure === "layers" && <LayersFigure locale={locale} label={`${fig} 2`} />}
+                    {b.figure === "loop" && <LoopFigure locale={locale} label={`${fig} 1`} />}
                   </div>
                 ))}
               </section>

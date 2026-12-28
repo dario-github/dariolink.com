@@ -6,58 +6,58 @@ interface Step { who: Who; title: string; lines: string[] }
 
 const LAYERS: Record<Locale, { caption: string; human: string; agent: string; retry: string; base: string; steps: Step[] }> = {
   zh: {
-    caption: "多模态生成的五层架构。红框由人负责，蓝框由 Agent 或系统执行。",
-    human: "人：在画布上逐步控制",
-    agent: "Agent：一键跑完整条流程",
-    retry: "不合格，带着原因重来",
+    caption: "多模态生成的五层架构。红框为人工环节，蓝框为 Agent 或系统环节。",
+    human: "用户：在画布上逐步操作",
+    agent: "Agent：自动执行完整流程",
+    retry: "未通过，附原因重新生成",
     base: "平台本体：对象、关系、动作、约束　|　同一套资产库、权限、计费和审计",
     steps: [
-      { who: "agent", title: "提示词 Prompt", lines: ["结构化意图编译生成", "每句可追溯来源"] },
-      { who: "agent", title: "上下文 Context", lines: ["替人选好参考素材", "说明理由，可以改"] },
-      { who: "agent", title: "校验 Harness", lines: ["能算的机器挡掉", "审美留给人"] },
-      { who: "agent", title: "循环 Loop", lines: ["低清、3D 预演先试", "定了再出高清"] },
-      { who: "agent", title: "编排 Graph", lines: ["多步骤、多任务编排", "前后结果保持一致"] },
+      { who: "agent", title: "提示词 Prompt", lines: ["由结构化意图编译生成", "逐句可追溯来源"] },
+      { who: "agent", title: "上下文 Context", lines: ["自动选取参考素材", "附选取理由，可修改"] },
+      { who: "agent", title: "约束与校验 Harness", lines: ["可计算指标自动校验", "其余由人工判断"] },
+      { who: "agent", title: "循环 Loop", lines: ["低清和 3D 预演确认", "再生成高清成品"] },
+      { who: "agent", title: "编排 Graph", lines: ["多步骤、多任务编排", "保持前后内容一致"] },
     ],
   },
   en: {
     caption: "Five-layer architecture for multimodal generation. Red boxes are done by people, blue boxes by agents or the system.",
-    human: "People: step by step on a canvas",
+    human: "Users: step by step on a canvas",
     agent: "Agent: runs the whole flow",
     retry: "failed: retry with the reason",
     base: "Platform ontology: objects, relations, actions, constraints  |  shared assets, permissions, billing, audit",
     steps: [
       { who: "agent", title: "Prompt", lines: ["compiled from structured", "intent, line by line"] },
       { who: "agent", title: "Context", lines: ["picks the references,", "says why, can be changed"] },
-      { who: "agent", title: "Harness", lines: ["machines block what can", "be measured, not taste"] },
+      { who: "agent", title: "Harness", lines: ["programs check what can", "be measured, people the rest"] },
       { who: "agent", title: "Loop", lines: ["cheap drafts and 3D", "first, final render last"] },
       { who: "agent", title: "Graph", lines: ["many steps and tasks,", "consistent results"] },
     ],
   },
 };
 
-const LOOP: Record<Locale, { caption: string; again: string; steps: Step[] }> = {
+const LOOP: Record<Locale, { caption: string; again: string; base: string; steps: Step[] }> = {
   zh: {
-    caption: "研发机制和模型的实验流程，走完一轮再进入下一轮。",
-    again: "进入下一轮",
+    caption: "Agent 研发流程和用量控制。红框为人工环节，蓝框为 Agent 环节。",
+    again: "未通过，附证据退回",
+    base: "减少无效唤醒：脚本过滤、合并通知　|　共享看板：记录进度和结论　|　对照实验：增删规则、更换模型",
     steps: [
-      { who: "human", title: "提出假设", lines: ["一次只改一处"] },
-      { who: "human", title: "先定判据", lines: ["取数以后不再改"] },
-      { who: "agent", title: "对照实验", lines: ["固定测试集，影子运行"] },
-      { who: "agent", title: "独立评测", lines: ["两家模型互不可见"] },
-      { who: "human", title: "裁定分歧", lines: ["回到原始记录"] },
-      { who: "human", title: "上线或删除", lines: ["写明依据，到期复查"] },
+      { who: "human", title: "负责人", lines: ["确定方向和预算", "最终验收"] },
+      { who: "agent", title: "常驻 Agent", lines: ["按职能划分，共 5 个", "只加载职责内的上下文"] },
+      { who: "agent", title: "一次性子 Agent", lines: ["隔离环境，独立任务并行", "交回结论后关闭"] },
+      { who: "agent", title: "独立验证", lines: ["自动测试、代码评审", "变异测试、流程走查"] },
+      { who: "human", title: "合入上线", lines: ["费用、上线和权限变更", "由人审批"] },
     ],
   },
   en: {
-    caption: "How R&D rules and models are tested, round after round.",
-    again: "next round",
+    caption: "How agents do R&D and how their usage is controlled. Red boxes are done by people, blue boxes by agents.",
+    again: "failed: returned with evidence",
+    base: "Fewer wake-ups: filter and batch notifications  |  Shared board: progress and results  |  Experiments: rules and models",
     steps: [
-      { who: "human", title: "Hypothesis", lines: ["one change at a time"] },
-      { who: "human", title: "Criteria first", lines: ["fixed before the data"] },
-      { who: "agent", title: "Experiment", lines: ["fixed set, shadow run"] },
-      { who: "agent", title: "Evaluation", lines: ["two blind models"] },
-      { who: "human", title: "Adjudication", lines: ["back to raw records"] },
-      { who: "human", title: "Ship or drop", lines: ["reasons, review date"] },
+      { who: "human", title: "Lead", lines: ["direction and budget,", "final acceptance"] },
+      { who: "agent", title: "Standing agents", lines: ["5, split by function, each", "loads only its own context"] },
+      { who: "agent", title: "One-off sub-agents", lines: ["isolated, parallel if", "independent, then closed"] },
+      { who: "agent", title: "Verification", lines: ["tests, code review,", "mutation, walkthrough"] },
+      { who: "human", title: "Merge and release", lines: ["people approve cost,", "release and access"] },
     ],
   },
 };
@@ -146,16 +146,20 @@ export function LayersFigure({ locale, label }: { locale: Locale; label: string 
 
 export function LoopFigure({ locale, label }: { locale: Locale; label: string }) {
   const f = LOOP[locale];
-  const w = 147, step = 157.4, id = "arrow-loop";
+  const w = 172, gap = 18.5, id = "arrow-loop";
+  const x = (i: number) => 1 + i * (w + gap);
   return (
     <figure>
-      <svg viewBox="0 0 936 60" role="img" aria-label={`${label} ${f.caption} ${f.steps.map((s) => `${s.title}: ${s.lines.join(" ")}`).join("; ")}`}>
+      <svg viewBox="0 0 936 114" role="img" aria-label={`${label} ${f.caption} ${f.steps.map((s) => `${s.title}: ${s.lines.join(" ")}`).join("; ")}`}>
         <Arrowhead id={id} />
-        {f.steps.map((s, i) => <Box key={s.title} x={1 + i * step} y={1} w={w} h={43} step={s} />)}
-        {f.steps.slice(1).map((_, i) => line(`M${1 + i * step + w} 22 L${1 + (i + 1) * step} 22`, id))}
-        {line("M861 44 L861 57 L74 57 L74 46", id, { strokeDasharray: "4 3" })}
+        {f.steps.map((step, i) => <Box key={step.title} x={x(i)} y={1} w={w} h={58} step={step} />)}
+        {f.steps.slice(1).map((_, i) => line(`M${x(i) + w} 30 L${x(i + 1)} 30`, id))}
+        {line("M658 59 L658 73 L468 73 L468 61", id, { strokeDasharray: "4 3" })}
+        <text x="670" y="77.5" fontSize="12.6" fill="#5b616a">{f.again}</text>
+        <rect x="1" y="87" width="934" height="25" fill="#eaeef4" stroke={INK} strokeWidth="1.1" />
+        <text x="468" y="104.5" textAnchor="middle" fontSize="13.6" fill={INK}>{f.base}</text>
       </svg>
-      <Stack steps={f.steps} again={f.again} />
+      <Stack steps={f.steps} after={f.base} again={f.again} />
       <figcaption><b>{label}</b>{f.caption}</figcaption>
     </figure>
   );
