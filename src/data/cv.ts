@@ -135,7 +135,7 @@ export const CV: Record<Locale, Cv> = {
             title: "平台产品与业务落地",
             rows: [
               { name: "产品定位", problem: "部分用户需要逐步控制，部分用户需要批量产出", design: "调研 7 家同类产品后，确定画布操作和 Agent 执行共用一套引擎和资产库。业务扩展到多个场景后，将定制流程拆分为可组合的通用能力", result: "几周内完成调整，新场景复用已有能力" },
-              { name: "业务落地", problem: "工时和成本缺少统一口径，无法判断损耗在哪一步", design: "与内容团队统一工时和成本的统计口径，按条、按人核算，重建基线后从损耗最大的环节开始改", result: "按同一口径，一个团队的单条内容工时两个月内由 21.4 小时降至 5.1 小时；单段视频生成次数一个月内下降约三成" },
+              { name: "业务落地", problem: "工时和成本缺少统一口径，无法判断损耗在哪一步", design: "与内容团队统一工时和成本的统计口径，按条、按人核算，重建基线后从损耗最大的环节开始改", result: "按同一口径，一个团队的单条内容工时两个月内由 21.4 小时降至 5.1 小时，连续四周达到 12 小时以内的目标；单段视频生成次数一个月内下降约三成" },
               { name: "开发重点", problem: "重复生成占用成本，原因不明", design: "分析生产数据：重复生成中约 96% 修改过提示词，时长过长的片段约占生成费用的一半。据此将开发资源集中到首次生成质量和局部重新生成", result: "增加局部重新生成功能，缩短默认时长" },
             ],
           },
@@ -291,7 +291,7 @@ export const CV: Record<Locale, Cv> = {
             title: "Product and adoption",
             rows: [
               { name: "Positioning", problem: "Some users need step-by-step control, others need volume", design: "After comparing 7 similar products, put canvas work and agent runs on one engine and one asset library. As more use cases came in, split custom flows into general building blocks", result: "Adjusted within weeks; new use cases reuse existing building blocks" },
-              { name: "Adoption", problem: "Hours and costs were counted in different ways, so nobody could see where the waste was", design: "Agreed with the content team on how to count hours and cost per piece and per person, rebuilt the baseline, and started with the most wasteful step", result: "Counted the same way, one team's hours per piece fell from 21.4 to 5.1 in two months; generations per clip fell by about 30% in one month" },
+              { name: "Adoption", problem: "Hours and costs were counted in different ways, so nobody could see where the waste was", design: "Agreed with the content team on how to count hours and cost per piece and per person, rebuilt the baseline, and started with the most wasteful step", result: "Counted the same way, one team's hours per piece fell from 21.4 to 5.1 in two months and met the target of 12 hours or less for four weeks in a row; generations per clip fell by about 30% in one month" },
               { name: "Priorities", problem: "Repeated generations cost money, and the cause was unclear", design: "Production data showed that about 96% of repeats came with an edited prompt, and that overlong clips took about half of the generation cost. Moved development to first-pass quality and partial regeneration", result: "Added partial regeneration and shortened the default length" },
             ],
           },
